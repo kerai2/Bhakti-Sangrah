@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhakti Sangrah</title>
+<meta name="claude:search" content="Bhakti Sangrah is a reader for devotional songs: bhavnas, aartis, bhajans and stotras, including the Hanuman Chalisa, in Gujarati and English transliteration. Switch language with one tap, then follow along: the verse being sung glows and the page scrolls at an adjustable pace, which you can correct by tapping a verse. Large centred verses, light and dark themes. Also known as a bhajan or aarti reader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffdf9;--ink:#2a2233;--soft:#6d6478;--acc:#c8660a;--accbg:#fdeccf;--bar:#fff7e8;--line:#efe3cc;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121d;--ink:#efe9f7;--soft:#a79db5;--acc:#f2a93b;--accbg:#3a2c14;--bar:#1e1a2a;--line:#2e283d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15121d;--ink:#efe9f7;--soft:#a79db5;--acc:#f2a93b;--accbg:#3a2c14;--bar:#1e1a2a;--line:#2e283d;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bar);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+#play{min-width:92px;background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+header{gap:6px;padding:6px 10px}
+button,select{min-height:38px;padding:6px 10px}
+#play{min-width:68px}
+.pace{display:flex;align-items:center;gap:2px}
+.pace button{min-width:40px;padding:6px 0;font-size:20px;line-height:1}
+.pv{min-width:46px;text-align:center;font-size:11px;color:var(--soft)}
+.pv b{display:block;font-size:18px;line-height:1.1;color:var(--ink)}
+.more{display:none;flex-basis:100%;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.more.open{display:flex}
+main{max-width:640px;margin:0 auto;padding:28px 20px 70vh;text-align:center}
+.brand{display:flex;flex-direction:column;gap:2px;margin-bottom:14px;color:var(--soft);font-size:.8em}
+.brand b{font-size:1.15em;letter-spacing:.04em;color:var(--acc)}
+h1{font-size:1.6em;font-weight:600;margin:12px 0 4px}
+h2{font-size:1.05em;font-weight:600;color:var(--acc);margin:44px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+.v{margin:26px 0;font-size:var(--fs,22px);line-height:1.6;cursor:pointer;transition:opacity .4s;-webkit-tap-highlight-color:transparent}
+.v p{margin:0}
+.n{display:inline-block;min-width:1.9em;line-height:1.9em;border-radius:50%;background:var(--accbg);color:var(--acc);font-size:.62em;font-weight:600;margin-bottom:6px;transition:background .4s,color .4s,box-shadow .4s,transform .4s}
+.follow .v{opacity:.55}
+.follow .v.on{opacity:1}
+.v.on .n{background:var(--acc);color:var(--bg);transform:scale(1.18);box-shadow:0 0 0 4px var(--accbg),0 0 22px 6px var(--acc)}
+.gu{font-family:"Noto Sans Gujarati","Shruti","Nirmala UI","Noto Sans",sans-serif;line-height:1.85}
+</style>
+</head>
+<body>
+<header>
+  <div class="seg" role="group" aria-label="Language"><button id="l-gu" aria-pressed="true" aria-label="Gujarati">ગુ</button><button id="l-en" aria-pressed="false" aria-label="English">En</button></div>
+  <button id="play">Start</button>
+  
+  <div class="pace" role="group" aria-label="Speed, couplets per minute"><button data-ds="-0.2" aria-label="Slower">−</button><span class="pv"><b id="tval">6.5</b>/min</span><button data-ds="0.2" aria-label="Faster">+</button></div>
+  <button id="gear" aria-label="More options" aria-expanded="false">⚙</button>
+  <div class="more" id="more"><select id="song" aria-label="Song"></select><div class="seg" role="group" aria-label="Text size"><button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Larger text">A+</button></div><button id="theme" aria-label="Change theme">Theme</button></div>
+</header>
+<main id="main"></main>
+
+<script>
+/* ============================================================
+   SONG DATA — to add a song, add one object to SONGS.
+   Each section: name (gu/en), num (number the verses?), v (verses).
+   Each verse: gu and en strings; " / " splits it into two lines.
+   ============================================================ */
+const SONGS = [{
+  id: "hanuman-chalisa",
+  title: { gu: "શ્રી હનુમાન ચાલીસા", en: "Shree Hanuman Chalisa" },
+  sections: [
+    { name: { gu: "દોહા", en: "Doha" }, num: false, v: [
+      { gu: "શ્રીગુરુ ચરન સરોજ રજ, નિજ મનુ મુકુરુ સુધારિ, / બરનઉં રઘુબર બિમલ જસુ, જો દાયક ફલ ચારિ.",
+        en: "Shri guru charan saroj raj, / nij man mukur sudhari, / Barnon Raghuvar bimal jasu, / jo dayak phal chari." },
+      { gu: "બુદ્ધિહીન તનુ જાનિકે, સુમિરૌં પવન-કુમાર, / બલ બુદ્ધિ બિદ્યા દેહુ, મોહિ, હરહુ કલેસ બિકાર.",
+        en: "Buddhi heen tanu janike, / summiron Pavan Kumar, / Bal budhi vidya dehu mohi, / harahu kalesh vikar." } ] },
+    { name: { gu: "ચોપાઈ", en: "Chaupai" }, num: true, v: [
+      { gu: "જય હનુમાન જ્ઞાન ગુન સાગર, / જય કપીસ તિહું લોક ઉજાગર.", en: "Jay Hanuman gyan gun sagar, / Jay kapis tinhu lok ujagar." },
+      { gu: "રામદૂત અતુલિત બલ ધામા, / અંજનિ-પુત્ર પવનસુત નામા.", en: "Ramdoot atulit bal dhama, / Anjani putra Pavansut nama." },
+      { gu: "મહાબીર વિક્રમ બજરંગી, / કુમતિ નિવાર સુમતિ કે સંગી.", en: "Mahabir Vikram Bajrangi, / Kumati nivar sumati ke sangi." },
+      { gu: "કંચન બરન બિરાજ સુવેશા, / કાનન કુંડલ કુંચિત કેશા.", en: "Kanchan baran biraj subesa, / Kanan kundal kunchit kesa." },
+      { gu: "હાથ બજ્ર ઔર ધ્વજા બિરાજૈ, / કાંધે મૂંજ જનેઉ સાજૈ.", en: "Hath bajra aur dhvaja birajai, / Kandhe munja janeu sajai." },
+      { gu: "શંકર સુવન કેસરીનંદન, / તેજ પ્રતાપ મહા જગ વંદન.", en: "Sankar suvan Kesari Nandan, / Tej pratap maha jag-vandan." },
+      { gu: "વિદ્યાવાન ગુની અતિ ચાતુર, / રામ કાજ કરિબે કો આતુર.", en: "Vidyavana gunee ati chatur, / Ram kaj karibe ko atur." },
+      { gu: "પ્રભુ ચરિત્ર સુનિબે કો રસિયા, / રામ લખન સીતા મન બસિયા.", en: "Prabhu charitra sunibe ko rasiya, / Ram Lakhan Sita mana basiya." },
+      { gu: "સૂક્ષ્મ રૂપ ધરિ સિયહિં દિખાવા, / બિકટ રૂપ ધરિ લંકા જલાવા.", en: "Sukshma roop dhari siyahin dikhawa, / Bikat rupa dhari lank jarawa." },
+      { gu: "ભીમ રૂપ ધરિ અસુર સંહારે, / રામચંદ્ર કે કાજ સંવારે.", en: "Bhim roop dhari assura sanhare, / Ramachandra ke kaja sanware." },
+      { gu: "લાય સજીવન લખન જિયાયે, / શ્રીરઘુબીર હરષિ ઉર લાયે.", en: "Laye sanjivani Lakhan jiyaye, / Shri Raghubir harashiura laye." },
+      { gu: "રઘુપતિ કીન્હી બહુત બડાઈ, / તુમ મમ પ્રિય ભરતહિ સમ ભાઈ.", en: "Raghupati kinhin bahut badai, / Tum mum priya Bharat sum bhai." },
+      { gu: "સહસ્ત્ર બદન તુમ્હારે જસ ગાવૈં, / અસ કહિ શ્રીપતિ કંઠ લગાવૈં.", en: "Sahastra badan tumharo jas gavain, / asa kahi shripati kanth lagave." },
+      { gu: "સનકાદિક બ્રહ્માદિ મુનીશા, / નારદ શારદ સહિત અહીસા.", en: "Sanakadik Brahmadi Muneesa, / Narad sarad sahit Aheesa." },
+      { gu: "યમ કુબેર દિગપાલ જહાં તે. / કવિ કોબિદ કહિ સકે કહાં તે.", en: "Yam Kuber Digpal jahan te, / Kabi kobid kahi sake kahan te." },
+      { gu: "તુમ ઉપકાર સુગ્રીવહિ કીન્હા, / રામ મિલાય રાજ પદ દીન્હા.", en: "Tum upakar Sugreevahin keenha, / Ram milai rajpad dinha." },
+      { gu: "તુમ્હરો મંત્ર બિભીષન માના, / લંકેશ્વર ભએ સબ જગ જાના.", en: "Tumharo mantra Bibhishan mana, / Lankeshwar bhaye sub jag jana." },
+      { gu: "યુગ સહસ્ર જોજન પર ભાનૂ, / લીલ્યો તાહિ મધુર ફલ જાનૂ.", en: "Yug sahasra jojanpar Bhanu, / Leelyo tahi madhur phal janu." },
+      { gu: "પ્રભુ મુદ્રિકા મેલિ મુખ માંહી, / જલધિ લાંધિ ગયે અચરજ નાહીં.", en: "Prabhu mudrika meli mukh maheen, / Jaladhi langhi gaye acharaj naheen." },
+      { gu: "દુર્ગમ કાજ જગતકે જે તે, / સુગમ અનુગ્રહ તુમ્હરે તે તે.", en: "Durgam kaj jagat ke jete, / Sugam anugrah tumhre tete." },
+      { gu: "રામ દુવારે તુમ રખવારે, / હોત ન આજ્ઞા બિનુ પૈસારે.", en: "Ram duvare tum rakhvare, / Hot na agya binu peisare." },
+      { gu: "સબ સુખ લહૈ તુમ્હારી શરના, / તુમ રક્ષક કાહૂ કો ડરના.", en: "Sub sukh lahain tumhari sarna, / Tum rakshak kahu ko darna." },
+      { gu: "આપન તેજ સમ્હારૌ આપૈ, / તીનોં લોક હાંક તેં કાંપૈ.", en: "Apan tej samharo apai, / Tinho lok hank te kanpai." },
+      { gu: "ભૂત પિશાચ નિકટ નહીં આવૈ, / મહાબીર જબ નામ સુનાવૈ.", en: "Bhoot pisach nikat nahin avai, / Mahabir jub nam sunavai." },
+      { gu: "નાસૈ રોગ હરૈ સબ પીરા, / જપત નિરંતર હનુમંત બીરા.", en: "Nasey rog harey sub peera, / Japat nirantar Hanumant beera." },
+      { gu: "સંકટ સે હનુમાન છુડાવૈ, / મન ક્રમ બચન ધ્યાન જો લાવૈ.", en: "Sankat se Hanuman chhudavai, / Man kram bachan dhyan jo lavai." },
+      { gu: "સબ પર રામ તપસ્વી રાજા, / તિન કે કાજ સકલ તુમ સાજા.", en: "Sub par Ram tapasvee raja, / Tinke kaj sakal tum saja." },
+      { gu: "ઔર મનોરથ જો કોઈ લાવૈ, / સોઈ અમિત જીવન ફલ પાવૈ.", en: "Aur manorath jo koi lavey, / Soi amit jeevan phal pavey." },
+      { gu: "ચારોં જુગ પરતાપ તુમ્હારા, / હૈ પરસિદ્ધ જગત ઉજિયારા.", en: "Charon jug paratap tumhara, / Hai parasidh jagat ujiyara." },
+      { gu: "સાધુ સંત કે તુમ રખવારે, / અસુર નિકંદન રામ દુલારે.", en: "Sadhu Sant ke tum rakhwarey, / Asur nikandan Ram dularey." },
+      { gu: "અષ્ટ સિદ્ધિ નૌ નિધિ કે દાતા, / અસબર દીન જાનકી માતા.", en: "Ashta sidhi nou nidhi ke data, / Asa bar deen Janaki mata." },
+      { gu: "રામ રસાયન તુમ્હારે પાસા, / સદા રહો રઘુપતિ કે દાસા.", en: "Ram Rasayan tumhare pasa, / Sada raho Raghupati ke dasa." },
+      { gu: "તુમ્હારો ભજન રામ કો પાવૈ, / જનમ જનમ કે દુઃખ બિસરાવૈ.", en: "Tumharo bhajan Ram ko pavey, / Janam janam ke dukh bisaravey." },
+      { gu: "અંત કાલ રઘુબર પુર જાઈ, / જહાં જન્મ હરિ-ભક્ત કહાઈ.", en: "Antakal Raghubar pur jayee, / Jaham janam hari bhakta kahayee." },
+      { gu: "ઔર દેવતા ચિત્ત ન ધરઈ, / હનુમંત સેઈ સર્વ સુખ કરઈ.", en: "Aur devata chit na dharaee, / Hanumant sei sarva sukh karaee." },
+      { gu: "સંકટ કટૈ મિટૈ સબ પીરા, / જો સુમિરૈ હનુમંત બલબીરા.", en: "Sankat kate mite sub peera, / Jo sumrey Hanumant Balbeera." },
+      { gu: "જૈ જૈ જૈ હનુમાન ગોસાંઈ, / કૃપા કરહુ ગુરુ દેવ કી નાંઈ.", en: "Jai jai jai Hanuman gosain, / Krupa karahu Gurudev ki nain." },
+      { gu: "જો સત બાર પાઠ કર કોઈ, / છૂટહિ બંદિ મહા સુખ હોઈ.", en: "Jo satbar path kar koee, / Chhutahi bandi maha sukh hoee." },
+      { gu: "જો યહ પઢૈ હનુમાન ચાલીસા, / હોય સિદ્ધિ સાખી ગૌરીસા.", en: "Jo yah padhe Hanuman Chalisa, / Hoye sidhi sakhi Gaureesa." },
+      { gu: "તુલસીદાસ સદા હરિ ચેરા, / કીજૈ નાથ હૃદય મહં ડેરા.", en: "Tulsidas sada hari chera, / Keejai nath hruday mahan dera." } ] },
+    { name: { gu: "દોહા", en: "Doha" }, num: false, v: [
+      { gu: "પવનતનય સંકટ હરન, મંગલ મૂરતિ રૂપ, / રામ લખન સીતા સહિત, હૃદય બસહુ સુર ભૂપ.",
+        en: "Pawan taney sankat haran, / mangal murti roop, / Ram Lakhan Sita sahit, / hruday basahu sur bhoop." },
+      { gu: "સીયાવર રામચંદ્ર કી જય, / પવન પુત્ર હનુમાન કી જય.",
+        en: "Siyavar Ram Chandra Ki Jaii, / Pavan Putra Hanuman Ki Jaii." } ] }
+  ]
+},
+{"id":"tame-bhave","title":{"gu":"તમે ભાવે ભજીલો ભગવાન","en":"Tame Bhave Bhjilyo Bhagwan"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"તમે ભાવે ભજીલ્યો ભગવાન જીવન થોડું રહ્યું, / કંઈક આત્માનું કરજો કલ્યાણ, જીવન થોડું રહ્યું. - ટેક","en":"Tame Bhave Bhjilyo Bhagwaan Jivan Thodu Rahyu; / Kaik Atmanu Karjo Kalyan, Jivan Thodu Rahyu."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"એને દીધેલ કોલ તે ભૂલી ગયા, જુઠી માયાના મોહમાં ઘેલા થયા; / ચેતો ચેતો શું ભૂલ્યા છો ભાન. - જીવન...","en":"Anne Dithel Kol Te Bhuli Gaya, Juthi Mayana Mohma Ghela Thaya; / Cheto Cheto Shu Bhulya Chho Bhan; Jivan...."},{"gu":"બાળપણું જુવાનીમાં અડધું ગયું, નહિ ભક્તિ મારગમાં પગલું ભર્યું; / હવે બાકી છે તેમાં દો ધ્યાન. - જીવન...","en":"Balpanu Juvanima Adadhu Gayu, Nahi Bhakti Maragma Pagalu Bharyu; / Have Baki Chhe Tema Doo Dhyan; Jivan...."},{"gu":"પછી ગઢપણમાં ગોવિંદ ભજાશે નહિં, લોભ વૈભવ ધન તજાશે નહિં, / બનો આજથી પ્રભુમાં મસ્તાન. - જીવન...","en":"Pachhi Gadhapanma Govind Bhajase Nahi, Lobha Vaibhav Dhan Tajashe Nahi; / Bano Aajathi Prabhuma Mastan; Jivan...."},{"gu":"જરા ચેતીને ભક્તિનું ભાતું ભરો, કંઈક ડરતો પ્રભુજીનો દિલમાં ધરો, / છીએ થોડા દિવસના મહેમાન. - જીવન...","en":"Jara Chetine Bhaktinu Bhatu Bharo, Kaniak Darto Prabhujino Dilma Dharo; / Chhie Thoda Divasna Maheman; Jivan...."},{"gu":"બધા આળસમાં દિવસો વીતી જશે, પછી ઓચિંતું જમનું તેડું થશે, / નહી ચાલે તમારું તોફાન. - જીવન...","en":"Badha Arasma Divsho Viti Jase, Pachhi Ochintu Jamnu Tedu Thase; / Nahi Chale Tamaru Tophan; Jivan...."},{"gu":"એજ કહેવું આ દાસનું દિલમાં ધરો, ચિત્ત રાખી ઘનશ્યામને સ્નેહે સમરો, / ઝાલો ઝાલો ભક્તિનું સુકાન. - જીવન...","en":"Aja Kahevu Aa Dashnu Dilma Dharo, Chitt Rakhi Ghanshyamne Shnehe Shmro; / Jalo Jalo Bhaktinu Shukan; Jivan...."}]}]},
+{"id":"kar-prabhu-sangathe","title":{"gu":"કર પ્રભુ સંગાથે દઢ પ્રીતડી રે","en":"Kar Prabhu Sangaathe Dadh Preetadi Re"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"કર પ્રભુ સંગાથે દઢ પ્રીતડી રે, મરી જાવું મેલીને ધનમાલ, / અંતકાળે સગું નહિ કોઈનું રે. - ટેક","en":"Kar Prabhu Sangaathe Dadh Preetadi Re, Mari Jaavu Meli Ne Dhan Maal; / Ant Kale Sagu Nahi Koinu Re. Kar Prabhu...."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"સંસ્કારે સંબંધી સર્વે મળ્યાં રે, એ છે જુઠી માયા કેરી જાળ. / અંતકાળે...","en":"Sanskaare Sambandhi Sarve Malyaa Re,Aa Chhe Juthi Maayaa Keri Jaal; / Ant Kale Sagu Nahi Koinu Re."},{"gu":"મારું મારું કરીને ધન મેળવ્યું રે, તેમાં તારું નથી તલ ભાર. / અંતકાળે...","en":"Maaru Maaru Karine Dhan Melavu Re,Tema Taaru Nathi Tal Bhaar; / Ant Kale Sagu Nahi Koinu Re."},{"gu":"સુખ સ્વપ્ના જેવું છે સંસારનું રે, તેને જાતાં ન લાગે વાર. / અંતકાળે...","en":"Sukh Swapnaa Jevu Chhe Sansaar Nu Re,Tene Jataa Na Laage Vaar; / Ant Kale Sagu Nahi Koinu Re."},{"gu":"માટે સેવે તું સાચા સંતને રે, તારા ટળશે ત્રિવિધિના તાપ. / અંતકાળે...","en":"Mate Seve Tu Saacha Sant Ne Re,Taraa Talshe Trividhi Na Taap; / Ant Kale Sagu Nahi Koinu Re."},{"gu":"અતિ મોટા પુરૂષને આશરે રે, બળે પૂર્વ જનમનાં પાપ. / અંતકાળે...","en":"Ati Motaa Purush Ne Aashare Re, Bare Purva Janam Naa Paap; / Ant Kale Sagu Nahi Koinu Re."},{"gu":"એવું સમજીને ભજ ભગવાનને રે, સુખકારી સદા ઘનશ્યામ. / અંતકાળે...","en":"Evu Samajine Bhaj Bhagawaan Ne Re, Sukh Kaari Sadaa Ghanshyam; / Ant Kale Sagu Nahi Koinu Re."},{"gu":"દેવાનંદનો વહાલો દુઃખ કાપશે રે, મનવાંછિત પૂરણ કામ. / અંતકાળે...","en":"Devaanand No Vahaalo Dukh Kaapashe Re, Man Vaanchhit Pooran Kaam / Ant Kale Sagu Nahi Koinu Re."}]}]},
+{"id":"koi-koi-nu-nathi","title":{"gu":"કોઈ કોઈનું નથી રે","en":"Koi Koi Nu Nathi Re"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"કોઈ કોઈનું નથી રે, કોઈ કોઈનું નથી રે, / અલ્યા નાહકનાં મરો બધાં મથી મથી રે. / કોઈ કોઈનું નથી રે","en":"Koi Koi Nu Nathi Re, Koi Koi Nu Nathi Re, / Alya Nahak Na Maro Badha Mathi Mathi Re, / Koi Koi Nu Nathi Re,"}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"મનથી માનેલ કહે બધાય મારાં, માની લે જીવડા તારા કે મારા, / સ્વાર્થ વિના પ્રીતી કોઈ કરતું નથી રે. / કોઈ કોઈનું નથી રે","en":"Manthi Manel Kahay Badhay Mara, Mani Le Jeevda Tara Ke Mara, / Swaarth Veena Preeti Koi Kartu Nathi Re. / Koi Koi Nu Nathi Re,"},{"gu":"આ મારી દિકરીને આ મારી માત છે, આ મારી ઘરવાળીને આ મારો બાપ છે. / મુઆની સંગાથે કોઈ જતું નથી રે. / કોઈ કોઈનું નથી રે","en":"Aa Mari Dikari Ne Aa Mari Maat Chhe,Aa Mari Gharvari Ne Aa Maro Baap Chhe, / Muani Sangathe Koi Jatu Nathi Re. / Koi Koi Nu Nathi Re,"},{"gu":"જનની જનેતાએ જન્મ ને દીધો, પાળી પોષીને તને મોટેરો કીધો, / પરણયા પછી માતા સામું જોતો નથી રે. / કોઈ કોઈનું નથી રે","en":"Janni Janeta Janma Ne Deedho, Paree Posee Ne Tanay Moto Re Keedho, / Parnaya Pache Mata Samu Joto Nathi Re. / Koi Koi Nu Nathi Re,"},{"gu":"કેટલાક ગયા ને કેટલાક જવાનાં, ના કોઈ રહ્યાં ને ના કોઈ રહેવાના, / ગયા એના કોઈ સમાચાર નથી રે. / કોઈ કોઈનું નથી રે","en":"Ketlak Gaya Ne Ketlak Javana, Na Koi Rehya Ne Na Koi Rahevana, / Gaya Ena Koi Samachar Nathi Re. / Koi Koi Nu Nathi Re,"},{"gu":"સ્વયંપ્રકાશ કહે હરિને ભજીલ્યો, માનવનો દેહ મળ્યો ફેરો સુધારી લો, / તારા સાચા સંગાથી પ્રભુ વિના નથી રે. / કોઈ કોઈનું નથી રે","en":"Swayamprakash Kahay Hari Ne Bhajilo, Manav No Deha Mariyo Phero Sudharilo, / Tara Sacha Sanghathi Prabhu Veena Nathi Re. / Koi Koi Nu Nathi Re,"}]}]},
+{"id":"javu-chhe-re","title":{"gu":"જાવું છે રે","en":"Javoo Chhe Re"},"sections":[{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"જાવું છે રે જાવું છે (રે) જાવું છે નિદાન, / ભજ ભગવાન રે, જીવ જાવું છે.","en":"Javoo Chhe Re Javoo Chhe Javoo Chhe Ne Daan, / Bhaj Bhagwan Re, Jeev Javoo Chhe."},{"gu":"જાવું છે રે જાવું છે (રે) રેવાનું છે કાચું, / માનીલે જે સાચું રે, જીવ જાવું છે.","en":"Javoo Chhe Re Javoo Chhe Revanu Chhe Kachu, / Maneele Jay Sachu Re, Jeev Javoo Chhe."},{"gu":"જાવું છે રે જાવું છે (રે) માલ ધન મેલી, / ઠાલું ઠેલી રે, જીવ જાવું છે.","en":"Javoo Chhe Re Javoo Chhe Maal Dhan Meli, / Thalu Thelee Re, Jeev Javoo Chhe."},{"gu":"જાવું છે રે જાવું છે (રે) આવું તન ત્યાગી, / જોને જાગી રે, જીવ જાવું છે.","en":"Javoo Chhe Re Javoo Chhe Avu Taan Tyagi, / Jonay Jagee Re, Jeev Javoo Chhe."},{"gu":"જાવું છે રે જાવું છે (રે) આપો જમણે હાથે, / આવશે સાથે રે, જીવ જાવું છે.","en":"Javoo Chhe Re Javoo Chhe Apo Jamnay Haathay, / Avsay Saathay Re, Jeev Javoo Chhe."},{"gu":"જાવું છે રે જાવું છે (રે) કહે નીષ્કુળાનંદ, / ભજ ગોવિંદ રે, જીવ જાવું છે.","en":"Javoo Chhe Re Javoo Chhe Kahe Nishkulanand, / Bhaj Govind Re, Jeev Javoo Chhe."}]}]},
+{"id":"anjali-geet","title":{"gu":"અંજલિ ગીત","en":"Anjali Geet"},"sections":[{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"હે નાથ જોડી હાથ પાયે પ્રેમથી સૌ માંગીએ, / શરણ મળે સાચું તમારું એ હૃદયથી માંગીએ. / જે જીવ આવ્યો આપ પાસે ચરણમાં અપનાવજો. / પરમાત્મા એ આત્માને શાંતિ સાચી આપજો.","en":"He Nath Jodi Hath Paye Premathi Sau Mangiye, / Sharan Male Sachun Tamarun Ae Rhudayathi Mangiye. / Je Jiwa Avyo Apa Pase Charanman Apanavjo, / Paramatma Ae Atmane Shanti Sachi Apajo."},{"gu":"વળી કર્મના યોગે કરી જે કુળમાં એ અવતરે, / ત્યાં પૂર્ણ પ્રેમે ઓ પ્રભુજી આપની ભક્તિ કરે. / લક્ષચોરાશી ના બંધનોને લક્ષમાં લઈ કાપજો, / પરમાત્મા એ આત્માને શાંતિ સાચી આપજો.","en":"Vali Karmana Yoge Kari Je Kulaman Ae Avatare, / Tyan Poorna Preme O Prabhuji Apani Bhakti Kare. / Laksh-Chorashi Bandahanone Lakshama Lai Kapajo, / Paramatma Ae Atmane Shanti Sachi Apajo."},{"gu":"સુસંપત્તિ સુવિચાર સત્કર્મનો દઈ વારસો, / જનમોજનમ સત્સંગથી કિરતાર પાર ઉતારજો. / આ લોકને પરલોકમાં તવ પ્રેમ રગરગ વ્યાપજો, / પરમાત્મા એ આત્માને શાંતિ સાચી આપજો.","en":"Susampatti Suvichar Sat-Karmano Dai Varaso, / Janamo-Janam Sat-Sangathi Kirtar Par Utarjo. / Aa Lokane Par-Lokaman Tav Prem Rag-Rag Vyapajo / Paramatma Ae Atmane Shanti Sachi Apajo."},{"gu":"મળે મોક્ષ કે સુખ સ્વર્ગના આશા ઉરે એવી નથી / દિયો દેહ દુલર્ભ માનવીનો ભજન કરવા ભાવથી. / સાચુ બતાવી રૂપ શ્રી રણછોડ હૃદયે સ્થાપજો, / પરમાત્મા એ આત્માને શાંતિ સાચી આપજો.","en":"Male Moksh Ke Sukh Svargana Asha Ure Avi Nathi, / Diyo Deh Durlabh Manavino Bhajan Karava Bhavathi. / Sachu Batavi Roop Shree Ranchood Rhudaye Sthapajo, / Paramatma Ae Atmane Shanti Sachi Apajo."}]}]},
+{"id":"aba-saumpa-diya","title":{"gu":"અબ સૌંપ દિયા","en":"Aba Saumpa Diya"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"અબ સૌંપ દિયા ઈસ જીવનકા, સબ ભાર તુમ્હારે હાથોં મેં-૨ / હૈ જીત તુમ્હારે હાથોં મેં, ઔર હાર તુમ્હારે હાથોં મેં-૨","en":"Aba Saumpa Diya Ees Jeevanka, Saba Bhar Tumhare Hatho Mai. - ...2 / Hai Jeet Tumhare Hatho Mai, Aur Har Tumhare Hatho Mai. - ...2"}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"મેરા નિશ્ચય બસ એક યહી, એક બાર તુમ્હે પા જાઉં મેં-૨ / અર્પણ કરદું દુનિયા ભરકા, સબ પ્યાર તુમ્હારે હાથોં મેં-૨","en":"Mera Nishchaya Bas Eka Yahee, Eka Bar Tumein Pa Jaun Mai. - ...2 / Arpan Kardun Duniya Bhar Ka, Saba Pyar Tumhare Hatho Mai.- ...2"},{"gu":"જો જગમેં રહું તો ઐસે રહું, જ્યોં જલમેં કમલકા ફૂલ રહે,-૨ / મેરે સબ ગુણ દોષ સમર્પિત હોં, ભગવાન તુમ્હારે હાથોં મેં-૨","en":"Jo Jaga Mein Rahun Too Aise Rahun, Jyon Jal Mein Kamal Ka Ful Rahe. - ...2 / Mere Sab Guna Dosh Samarpit Ho, Bhagwan Tumhare Hatho Mai. - ..2"},{"gu":"યદિ માનવકા મુઝે જન્મ મિલે તો, તવ ચરણોંકા પુજારી બનૂં-૨ / ઈસ પુજક કી ઈક ઈક રગ કા, હો તાર તુમ્હારે હાથોં મેં-૨","en":"Yadi Manav Ka Muje Janma Mile, Too Tav Charanoka Pujari Banun. - ...2 / Ees Pujak Ki Ek Ek Rag Ka, Ho Tar Tumhare Hatho Mai. - ...2"},{"gu":"જબ જબ સંસારકા કૈદી બનૂં, નિષ્કામ ભાવસે કર્મ કરું,-૨ / ફિર અંત સમયમેં પ્રાણ તજું, સાકાર તુમ્હારે હાથોં મેં-૨","en":"Jab Jab Sansar Ka Kaidi Banun, Nishkam Bhavase Karma Karun. - ...2 / Fira Anta Samaymen Prana Tajun, Saakar Tumhare Hatho Mai. - ...2"},{"gu":"મુઝમેં તુઝમેં બસ ભેદ યહી, મૈ નર હું તુમ નારાયણ હો-૨ / મૈં હું સંસાર કે હાથોં મેં, સંસાર તુમ્હારે હાથોં મેં-૨","en":"Muzamen Tuzamen Basa Bheda Yahi, Mein Nara Hun Tuma Narayan Ho. - ...2 / Mein Hun Sansar Ke Hatho Mai, Sansar Tumhare Hatho Mai. - ...2"}]},{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"અબ સૌંપ દિયા ઈસ જીવનકા, સબ ભાર તુમ્હારે હાથોં મેં-૨ / હૈ જીત તુમ્હારે હાથોં મેં, ઔર હાર તુમ્હારે હાથોં મેં-૨","en":"Aba Saumpa Diya Ees Jeevanka, Saba Bhar Tumhare Hatho Mai. - ...2 / Hai Jeet Tumhare Hatho Mai, Aur Har Tumhare Hatho Mai. - ...2"}]}]},
+{"id":"mangal-mandir-kholo","title":{"gu":"મંગલ મંદિર ખોલો","en":"Mangal Mandir Kholo"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"મંગલ મંદિર ખોલો, દયામય મંગલ મંદિર ખોલો.","en":"Mangal Mandir Kholo, Dayamay Mangal Mandir Kholo."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"જીવન વન અતિ વેગે વટાવ્યુ, (૨) / દ્વાર ઊભો શિશુ ભોળો ........દયામય (૨)","en":"Jeevan Van Ati Vege Vatavyu, (2) / Dwar Ubhho Shishu Bholo, Dayamay ........ (2)"},{"gu":"તિમિર ગયું ને જ્યોતિ પ્રકાશ્યો, (૨) / શિશુને ઊરમાં લ્યો લ્યો ........દયામય (૨)","en":"Timir Gayu Ne Jyoti Prakashyo, (2) / Shishune Urma Lyo Lyo, Dayamay ........ (2)"},{"gu":"નામ મધુર તમ રટ્યો નિરંતર, (૨) / શિશુ સહ પ્રેમે બોલો ........દયામય (૨)","en":"Naam Madhur Tam Ratyo Nirantar , (2) / Shishu Sah Preme Bolo Dayamay ........ (2)"},{"gu":"દિવ્ય તૃષાતુર આવ્યો બાળક, (૨) / પ્રેમ અમીરસ ઢોળો ........દયામય (૨)","en":"Divya Trushatur Avyo Balak (2) / Prem Ameeras Dhholo Dayamay ........ (2)"}]}]},
+{"id":"ankh-mari-ughade","title":{"gu":"આંખ મારી ઉઘડે ત્યાં રાધાકૃષ્ણ દેખું","en":"Ankh Mari Ughade Tya Radha-Krishna Dekhu"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"આંખ મારી ઉઘડે ત્યાં રાધાકૃષ્ણ દેખું, / ધન્ય મારું જીવન કૃપા એની લેખું.","en":"Ankh Mari Ughade Tya Radha-Krishna Dekhu, / Dhanya Maru Jivan Krupa Ani Lekhu."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"રાધેકૃષ્ણ રાધેકૃષ્ણ રસના ઉચ્ચારે, / હરિનો આનંદ મારા અંતર આવે ....... આંખ","en":"RadheKrishna RadheKrishna Rasna Uchare, / Hari No Anand Mare Antar Aave .......Ankh"},{"gu":"પ્રભુની ભક્તિ મારે અઢળક નાણું, / ગાવું મારે રાત દિન કૃષ્ણનું ગાણું ....... આંખ","en":"Prabhu Nee Bhakti Mare Adhadak Nanu, / Gavu Mare Raat Deen Krishnanu Ganu .......Ankh"},{"gu":"ભાગવત ગીતા મારે અંતર આંખો, / પ્રભુએ દીધી છે મને ઉડવાની પાંખો ....... આંખ","en":"Bhagavat Gita Mare Antar Aankho, / Prabhu A Didhi Chhe Mane Udwani Pankho .......Ankh"},{"gu":"પ્રભુના ભક્તો મારા સગા ને સબંધી, / છૂટી ભ્રાંતી તૂટી મારી માયાની આંટી ....... આંખ","en":"Prabhu Na Bhakto Mara Saga Ne Sabhandhi, / Chuuti Bhranti Tuti Mari Mayani Aanti .......Ankh"},{"gu":"પ્રભુ ભક્તિ વધે મારી પૂર્ણિમા જેવી, / પ્રભુના ભક્તો દેજો આશિષ એવી ....... આંખ","en":"Prabhu Bhakti Vadhe Mari Purnima Jevi, / Prabhuna Bhakto Dejoo Aasish Avi .......Ankh"}]}]},
+{"id":"samara-lejo-shambhar","title":{"gu":"શામળા લેજો સંભાળ","en":"Samara Lejo Shambhar"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"શામળા લેજો સંભાળ, હોડી મારી દરિયે ઝુલે છે - ટેક","en":"Samra Lejo Shambhar, Hodi Mari Dariye Julechhe .......(2)"}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"મોહમાયાના લોઢ ઊઠે છે, દરિયામાં તોફાન અપાર - હોડી......","en":"Moha Mayana Lodh Uthe Chhe, Dariyama Tophan Apar - Hodi Mari......"},{"gu":"કામ ને ક્રોધનાં વાદળાં ચઢ્યાં છે, ઝેરના વરસે વરસાદ - હોડી......","en":"Kam Ne Krodhana Vadra Chadya Chhe, Jerna Varshe Varshad - Hodi Mari......"},{"gu":"ઝેરનાં ને વેરના વાવટા ચઢ્યા છે, અંતરમાં તોફાન અપાર - હોડી......","en":"Jerna Ne Verna Vavta Chadya Chhe,Antarma Tophan Apar - Hodi Mari......"},{"gu":"એક જ ખારવો તુજને ધાર્યો છે, એક મારે તારો આધાર - હોડી......","en":"Ekaj Kharvo Tujne Dharyo Chhe, Eka Mare Taro Adhar - Hodi Mari......"},{"gu":"ભક્તિ સ્વરૂપી માલ ભર્યો છે, લઈ જાઓ સામે કિનાર - હોડી......","en":"Bhakti Svarupi Mal Bharyo Chhe, Lai Jao Shame Kinar - Hodi Mari......"},{"gu":"સંત મંડળના સ્વામિ શામળિયા, બેડલી ઉતારો પાર - હોડી......","en":"Shant Mandar Na Swami Samriya, Bedali Utaro Par - Hodi Mari......"}]},{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"શામળા લેજો સંભાળ, હોડી મારી દરિયે ઝુલે છે","en":"Samra Lejo Shambhar, Hodi Mari Dariye Julechhe"}]}]},
+{"id":"hansrupi-jivne-updesh","title":{"gu":"હંસરૂપી જીવને ઉપદેશ","en":"Hansrupi Jivne Updesh"},"sections":[{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"હંસલો ચાલ્યો જવાનો એકલો રે, / સાથે પુણ્યને પાપ બે હોય - હંસલો .......","en":"Hanslo Chalyojavano Eklo Re, / Sathe Purnyane Pap Be Hoi - Hanslo ......."},{"gu":"સાથે ભક્તિનું ભાતું બાંધજો રે, / ત્યાં નથી વાણીયા કેરાં હાટ - હંસલો .......","en":"Sathe Bhaktinu Bhatu Bandhjo Re, / Tiya Nathi Vanya Kera Hatt - Hanslo ......."},{"gu":"તારાં સગાં વાલાં બધાં સ્વાર્થી રે, / સ્વાર્થ સાધીને અડગા થાય - હંસલો .......","en":"Tare Saga Vala Badha Swarthi Re, / Swarth Sadhine Adga Thai - Hanslo ......."},{"gu":"તારાં સાચા સગાંતો સંત છે રે, / કરીએ તન મન ધન કુરબાન - હંસલો .......","en":"Tara Sacha Saga too Sant Chhe Re, / Karie Tan Man Dhan Kurban - Hanslo ......."},{"gu":"આંગણે આવેલા સંતને ઓળખો રે, / જો જો ભુલી ન જાતાં ભાન - હંસલો .......","en":"Aangne Avela Santne Orkho Re, / Jo Jo Bhuli Na Jata Bhan - Hanslo ......."},{"gu":"દાસના દાસની સુણો વિનંતી રે, / તમને કહે છે કરી ને પ્રીત - હંસલો .......","en":"Dasana Dasni Suno Vinanti Re, / Tamne Kahe Chhe Kari Ne Prit - Hanslo ......."}]}]},
+{"id":"juvo-vichari","title":{"gu":"જુવો વિચારી ઉંડું અંતરમાં","en":"Juvo Vichari Unndu Anterma"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"જુવો વિચારી ઉંડું અંતરમાં - જુવો ....... / અંત સમે કાંઈ કામ ન આવે - જુવો .......","en":"Juvo Vichari Unddu Anterma - Juvo....... / Ant Saame Kai Kaam Na Ave - Juvo......."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"મેડી મંદિરને માલખજીના હાથી ઘોડાની ઝુડું રે, / હાથી ઘોડાની ઝુડું અંતરમાં. - જુવો .......","en":"Medi Mandirne Malakhjina Hathi Ghodani Zudu Re, / Hathi Ghodani Zudu Anterma - Juvo......."},{"gu":"મેના માફોને બાગ બગીચા, સખા સેવકને લુંડું રે - જુવો .......","en":"Mena Mafone Bagh Baghicha, Sakha Sevak Ne Lundu Re. - Juvo......."},{"gu":"નારી રૂપાળી અતિ ધુતારી, હસી દેખાડશે મોઢું રે - જુવો .......","en":"Nari Rupadi Aati Dhutari, Hasi Dekhadse Modhu Re. - Juvo......."},{"gu":"સગાં સંબંધી સર્વે તારૂ, ખાઈને બોલશે ભુંડું રે - જુવો .......","en":"Saga Sabandhi Sarve Taru, Khai Ne Bolse Bhundu Re. - Juvo......."},{"gu":"દુકાન માંડીને વેપાર ચાલાવ્યો, ચલાવી દેશમાં હુંડી રે - જુવો .......","en":"Dukan Mandine Vepar Chalavyo, Chalavi Deshma Hundi Re. - Juvo......."},{"gu":"ભુખે મરીને માયા મેળવી, મુખે બોલે બહુ કુડું રે - જુવો .......","en":"Bhukhe Marine Maya Medvi, Mukhe Bole Bahu Kundu re. - Juvo......."},{"gu":"કુડ કપટ તજી હરિ ભજોતો, બદ્રિનાથ કહે રૂડું રે - જુવો .......","en":"Kud Kapat Taji Hari Bhajoto, Badrinath Kahe Rudu Re. - Juvo......."}]}]},
+{"id":"mare-karvi-manda-keri-vat","title":{"gu":"મારે કરવી મનડાં કેરી વાત હંસ રાજા","en":"Mare Karvi Manda Keri Vat Hansh Raja"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"મારે કરવી મનડાં કેરી વાત હંસ રાજા, રહી જાઓ આજની રાત.","en":"Mare Karvi Manda Keri Vat Hansh Raja, Rahi Jaoo Ajani Raat."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"પહેલો વિસામો ઘરની આંગણે, બીજો વિસામો ઝાંપા બહાર. / ત્રીજો વિસામો ભાગોળ સુધી ભાઈ, ચોથો વિસામો સમશાન - હંસ રાજા…","en":"Pahelo Vishamo Gharni Aangane, Bijo Vishamo Janpa Bahar. / Ttrijo Vishamo Bhagod Shudhi Bhai, Chotho Vishamo Shamsan - Hans Raja ....."},{"gu":"પાથરણા તારાં લાકડાં ના પાથરસે, પાછળથી મુકસે આગ. / નારીયે ઘરની ભાગોળ સુધી ભાઈ, કોણ હતા મા ને બાપ - હંસ રાજા…","en":"Patherna Tara Lakda Na Patherse, Pachhadathi Mukase Aag. / Nariye Gharni Bhagor Shudhi Bhai, Kon Hata Maa Ne Baap - Hans Raja ....."},{"gu":"માલ મિલક્ત તારી ઝુટાઈ જશે, કોહી ન આવે તારી સાથ. / આવ્યો તેવો તું જવાનો છે ભાઈ, સાથે આવે પુન્ય ને પાપ - હંસ રાજા…","en":"Mal Milkat Tari Jutai Jase, Kohi Na Aave Tari Shath, / Aaviyo Tevo Tu Javono Chhe Bhai, Shathe Aave Punya Ne Pap - Hans Raja ....."},{"gu":"સગાં અબંધી તારાં જોઈ રહેશે, સંગે ન આવે તારી સાથે. / સયંમપ્રકાશ એમ કહે છે રે ભાઈ, કાયા બની ગઈ રાખ - હંસ રાજા…","en":"Shaga Shabhaandhi Tara Joi Raheshe, Shange Na Aave Tari Shathe / Shvayamprakesh Aam Kahe Chhe Re Bhai, Kaya Bani Ghai Rakh - Hans Raja ....."}]}]},
+{"id":"aaj-sakhi-anandni-heli","title":{"gu":"આજ સખી આનંદની હેલી","en":"Aaj Sakhi Anandni Heli"},"sections":[{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"આજ સખી આનંદની હેલી, હરિમુખ જોઈને હું થઈ છું ઘેલી.","en":"Aaj Sakhi Anandni Heli, Harimukh Joeine Hoo Thai Chhu Gheli."},{"gu":"મારે મુનિના ધ્યાનમાં નાવે, તેરે શામળિયોજી મુજને બોલાવે.","en":"Mare Munina Dhayanma Naave,Tere Shamliyoji Mujne Bolave."},{"gu":"જે સુખને ભવ બ્રહ્મા રે ઈચ્છે, તેરે શામળિયોજી મુજને રે પ્રીછે.","en":"Je Shukhne Bhav Bramha Re Echhe,Tere Shamliyoji Mujne Re Prichhe."},{"gu":"ન ગઈ ગંગા ગોદાવરી કાશી, ઘેર બેઠાં મળ્યા અક્ષરવાસી.","en":"Na Gai Ganga Godavri Kasi, Gher Bethaa Malya Aksharvasi."},{"gu":"તપરે તીર્થમાં હું કાંઈ નવ જાણું, સહેજે સહેજે હુંતો સુખડાં રે માણુ.","en":"Tapre Thrithma Huu Kai Nav Janu, Sheje Sheje Huu To Shkuda Re Manu"},{"gu":"જેરામ કહે સ્વામી સહેજે રે મળિયા, વાતની વાતે વહાલો અઢળક ઢળિયા.","en":"Jeram Kahe Swami Sheje Re Malia,Vaatni Vate Vahalo Adhalakh Dhalia."}]}]},
+{"id":"ankh-mari-ugde-sitaram","title":{"gu":"આંખ મારી ઉઘડે ત્યાં સીતારામ દેખું","en":"Ankh Mari Ugde Tya Sitaram Dekhu"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"આંખ મારી ઉઘડે ત્યાં સીતારામ દેખું, ધન્ય મારું જીવન કૃપા એની લેખું - આંખ…","en":"Ankh Mari Ugde Tya Sitaram Dekhu, Dhanya Maru Jivan Krupa Eni Lekhu - Ankh..."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"રામ કૃષ્ણ રામ કૃષ્ણ રસના ઉચ્ચારે, હરિનો આનંદ મારે અંતર આવે - આંખ…","en":"Ram Krishna Ram Krishna Rasna Ucchare, Harino Anand Mare Antar Aave - Ankh..."},{"gu":"રામાયણ-ગીતા મારી અંતરની આંખો, હરિએ દીધી છે મને ઊડવાની પાંખો - આંખ…","en":"Ramayan-Gita Mari Antarne Ankho, Hari A Didhi Chhe Mane Udvani Pankho - Ankh..."},{"gu":"રામના વિચારો માટે અઢળક નાણું, ગાવું મારે નિશદિન રામનું જ ગાણું - આંખ…","en":"Ramna Vicharo Mare Adhrak Nanu, Gaavu Mare Nish Din Ramnuj Gaanu - Ankh..."},{"gu":"પ્રભુના ભક્તો મારાં સગાં ને સબંધી, છૂટી ગ્રંથિ તૂટી મારી માયાની બંધી - આંખ…","en":"Prabhuna Bhakto Mare Sagaa Ne Sabandhi, Chhuti Granthi Tooti Mari Mayani Bandhi - Ankh..."},{"gu":"શુદ્ધ ભક્તિ વધે મારી પૂર્ણિમા જેવી, સહુ સંતો આશિષ સદા દેજો એવી - આંખ…","en":"Shudh Bhakti Vadhe Mari Purnima Jevi, Sahu Santo Aashish Sada Dejo Evi - Ankh..."},{"gu":"જેણે રે શ્રી રામ ચરણરસ ચાખ્યો, એણે રે સંસારને મિથ્યા કરી નાખ્યો - આંખ…","en":"Jene Re Shri Ram Charanras Chakhyo, Ene Re Sansarane Mithya Kari Nakhyo - Ankh..."},{"gu":"એ રસ ધ્રુવ-પ્રહ્લાદે ચાખ્યો, એ રસ અંબરિષે હૃદયમાં રાખ્યો - આંખ…","en":"Ea Ras Dhruv-Prahlade Re Chakhyo, Ea Ras Ambrishe Rhadayma Rakhyo - Ankh..."},{"gu":"આ રસને જાણે છે શુકદેવ જોગી, કાંઈક જાણે છે પેલો નરસૈયો ભોગી - આંખ…","en":"Aa Rasne Jaane Chhe Shukdev Jogi, Kaik Jaane Chhe Pelo Narseiyo Bhogi - Ankh..."}]},{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"આંખ મારી ઉઘડે ત્યાં સીતારામ દેખું, ધન્ય મારું જીવન કૃપા એની લેખું - આંખ…","en":"Ankh Mari Ugde Tya Sitaram Dekhu, Dhanya Maru Jivan Krupa Eni Lekhu - Ankh..."}]}]},
+{"id":"shree-sahajanand-swami-arti","title":{"gu":"શ્રી સહજાનંદ સ્વામિ – આરતી","en":"Shree Shajanand Swami - Arti"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"જય સદ્ગુરૂ સ્વામી, પ્રભુ જય સદ્ગુરૂ સ્વામી / સહજાનંદ દયાળુ, (૨) બળવંત બહુનામી - પ્રભુ જય…","en":"Jay Sadguru Swami, Prabhu Jay Sadguru Swami / Sahajananda Dayaalu, (2) Balavant Bahu Naami - Prabhu ....."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"ચરણ સરોજ તમારાં વંદુ કરજોડી, (૨) / ચરણે શીશ ધર્યાથી, (૨) દુઃખ નાખ્યાં તોડી - પ્રભુ જય…","en":"Charana Saroj Tamara,Vandu Kar Jodi, (2) / Charane Sheesh Dharyaathi, (2) Dukh Naakhyaa Todi - Prabhu ....."},{"gu":"નારાયણ નર ભ્રાતા, દ્વિજકુળ તનુ ધારી, (૨) / પામર પતિત ઉદ્ધાર્યા, (૨) અગણિત નરનારી - પ્રભુ જય…","en":"Narayan Nar Bhraataa, Dvija Kula Tanu Dhari, (2) / Pamar Patit Udharya, (2) Aganit Nar Nari - Prabhu ....."},{"gu":"નિત્ય નિત્ય નૌતમ લીલા, કરતા અવિનાશી, (૨) / અડસઠ તીરથ ચરણે, (૨) કોટી ગયા કાશી - પ્રભુ જય…","en":"Nitya Nitya Nautam Lila Karta Avinashi,Prabhu Karta Avinashi. / Adasath Teerath Charane, (2) Koti Gayaa Kashi - Prabhu ....."},{"gu":"પુરુષોત્તમ પ્રગટનું, જે દર્શન કરશે, (૨) / કાળ કર્મથી છુટી, (૨) કુટુંબ સહિત તરશે - પ્રભુ જય…","en":"Purushottam Pragat Nu Je Darshan Karashe, Prabhu Je Darshan Karashe, / Kaal Karam Thi Chhuti, (2) Kutumb Sahita Tarshe - Prabhu ....."},{"gu":"આ અવસર કરૂણા નિધિ, કરૂણા બહુ કીધી, (૨) / મુક્તાનંદ કહે મુક્તિ, (૨) સુગમ કરી સિદ્ધિ - પ્રભુ જય…","en":"Aa Avashar Karunanidhi, Karuna Bahu Kidhi,Vahaale Karuna Bahu Kidhi, / Muktanand Kahe Mukti, (2) Sugam Kari Siddhi - Prabhu ....."}]},{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"જય સદ્ગુરૂ સ્વામી, પ્રભુ જય સદ્ગુરૂ સ્વામી / સહજાનંદ દયાળુ, (૨) બળવંત બહુનામી - પ્રભુ જય…","en":"Jay Sadguru Swami, Prabhu Jay Sadguru Swami / Sahajananda Dayaalu, (2) Balavant Bahu Naami - Prabhu ....."}]}]},
+{"id":"shree-hanumanji-arti","title":{"gu":"શ્રી હનુમાનજી આરતી","en":"Shree Hanumanji Arti"},"sections":[{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"જય કપિ બળવંતા, પ્રભુ જય કપિ બળવંતા, / સુરનર મુનિજન વંદિત, (૨) પદરજ હનુમંતા - પ્રભુ જય …","en":"Jay Kapi Balavanta, Prabhu Jay Kapi Balavanta, / Surnar Munijan Vandit,(2) Padaraj Hanumanta - Prabhu Jay..."}]},{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"પૌઢ પ્રતાપ પવનસુત, ત્રિભુવન જયકારી, પ્રભુ ત્રિભુવન જયકારી, / અસુર રિપુ મદગંજન,(૨) ભય સંકટ હારી - પ્રભુ જય …","en":"Paudh Pratap Pavansut,Tribhuvan Jay Kari, Prabhu Tribhuvan Jay Kari. / Asur Ripuu Madhganjan,(2) Bhai Sankat Haari - Prabhu Jay..."},{"gu":"ભૂત પિશાચ વિકટ ગ્રહ, પીડત નહી જંપે, પ્રભુ પીડત નહી જંપ, / હનુમંત હાંક સુણીને, (૨) થર થર કંપે - પ્રભુ જય…","en":"Bhut Pisach Vikat Graha, Pidat Nahi Jampe, Prabhu Pidat Nahi Jampe, / Hanumant Haak Suni Ne, (2) Thar Thar Kampay - Prabhu Jay..."},{"gu":"રઘુવીર સહાયે ઓળંગ્યો, સાગર અતિ ભારી, પ્રભુ સાગર અતિ ભારી, / સીતા સોધ લે આયે,(૨) કપિ લંકા જારી - પ્રભુ જય…","en":"Raghuvir Sahahi Aurangyo, Sagar Aati Bhari, Prabhu Sagar Aati Bhari. / Sita Saudh Lay Aaye, (2) Kapi Lanka Jari, Prabhu Jay..."},{"gu":"રામ ચરણ રતિદાયક, શરણાગત ત્રાતા, પ્રભુ શરણાગત ત્રાતા, / પ્રેમાનંદ કહે હનુમંત, (૨) વાંછિત ફળદાતા, પ્રભુ વાંછિત ફળદાતા.","en":"Ram Charan Rati Dayak, Sharanagat Trata, Prabhu Sharanagat Trata. / Premanand Kahe Hanumanta, (2) Vachit Phal Data - Prabhu Vachit Phal Data"}]},{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"જય કપિ બળવંતા, પ્રભુ જય કપિ બળવંતા, / સુરનર મુનિજન વંદિત, (૨) પદરજ હનુમંતા - પ્રભુ જય …","en":"Jay Kapi Balavanta, Prabhu Jay Kapi Balavanta, / Surnar Munijan Vandit,(2) Padaraj Hanumanta - Prabhu Jay..."}]}]},
+{"id":"shlok-stotra","title":{"gu":"શ્લોક – સ્તોત્ર","en":"Shlok - Stotra"},"sections":[{"name":{"gu":"કથા પ્રારંભ સમયે બોલાતા શ્લોક","en":"Shlokas for the start of the Katha"},"num":true,"v":[{"gu":"શ્રીવાસુદેવવિમલા મૃતધામવાસં, નારાયણં નરકતારણનામધેયમ્ । / શ્યામં સિતં દ્વિભુજમેવ ચતુર્ભુજં ચ, ત્વાં ભક્તિધર્મતનયં શરણં પ્રપધે ॥","en":"Shri Vasudeva Vimala Mrutadhamavasam, Narayanam Narakataranamadheyam. / Shyamam Sitam Dvibhujameva Chaturbhujam Cha, Tvam Bhaktidharmatanayam Sharanam Prapadhye."},{"gu":"નિજાશ્રિતાનાં સકલાર્તિહંતા, સદ્ધર્મભક્તે રવનં વિધાતા । / દાતા સુખાનાં મનસેપ્સિતાનાં, તનોતું કૃષ્ણો ખિલમંગલં ન ॥","en":"Nijashritanam Sakalartihanta, Saddharmabhakte Ravanam Vidhata. / Data Sukhanam Manasepsitanam, Tanotu Krishno Khilamangalam Na."},{"gu":"વર્ણિવેષરમળીય દર્શનં મન્દહાસરુચિરાનનામ્બુજમ્ । / પૂજિતં સુનરોત્તમૈર્મુદા ધર્મનન્દનમહં વિચિન્તયે ॥","en":"Varnivesharamaniya Darshanam Mandahasaruchirananambujam. / Pujitam Sunarottamairmuda Dharmanandanamaham Vichintaye."},{"gu":"ત્વમેવ માતા ચ પિતા ત્વમેવ, ત્વમેવ બંધુ શ્ચ સખા ત્વમેવ । / ત્વમેવ વિદ્યા દ્રવિણં ત્વમેવ, ત્વમેવ સર્વમ્ મમ દેવ દેવ ॥","en":"Tvameva Mata Cha Pita Tvameva, Tvameva Bandhushcha Sakha Tvameva. / Tvameva Vidya Dravinam Tvameva, Tvameva Sarvam Mama Deva Deva."},{"gu":"શ્રીમદ્ શારદપૂર્ણ ચંદ્ર વિલસત્, સ્મેરાનનં શ્રીહરિં । / તુંગે પીઠવરે સ્થિતં પરિવૃતં, સદ્દભક્ત વૃંદૈર્યથા ॥ / તારાભિર્વિધુમર્ચમાન મુરુધા તૈચંદનૈ કૌસુમૈ । / હારૈ શેખર પંક્તિ ભૈશ્ચ હૃદયે શુકલાં બરં ચિન્તયે ॥","en":"Shrimad Sharadapurna Chandra Vilasat, Smerananam Shrihari. / Tunge Pithavare Sthitam Parivrutam, Sadbhakta Vrundairyatha. / Tarabhirvidhumarchamana Murudha Taichandanai Kausumai. / Harai Shekhara Pankti Bhaishcha Hrudaye Shuklam Baram Chintaye."},{"gu":"યં બ્રહ્મા વરુણેન્દ્ર રુદ્ર મરુત, સ્તુન્વતી દૈવ્યૈ સ્તવૈ । / વેદૈ શાંગ પદક્રમો પનિષદૈ, ર્ગાયંતિયં સામગા ॥ / ધ્યાના વ્યસ્થિત તદ્દગતેન મનસા, પશ્યંતિયં યોગીનો । / યસ્યાં તં વિદ્દ:સુરા સુરગણા, દેવાય તસ્મૈ નમઃ ॥","en":"Yam Brahma Varunendra Rudra Marut, Stunvati Daivyai Stavai. / Vedai Shanga Padakramo Panishadai, Rgayantiyam Samaga. / Dhyana Vyasthita Tadgatena Manasa, Pashyantiyam Yogino. / Yasyam Tam Viddhah Sura Suragana, Devaya Tasmai Namah."},{"gu":"કરાર વિંદેન પદારવિંદં મુખાર વિંદે વિનિવેશ યન્ત । / વટસ્ય પત્રસ્ય પુટેશયાનં બાલં મુકુંદં મનસા સ્મરામિ ॥","en":"Karar Vindena Padaravindam Mukhar Vinde Vinivesha Yanta. / Vatasya Patrasya Puteshayanam Balam Mukundam Manasa Smarami."},{"gu":"નમો સ્તુ તે વ્યાસ વિશાલ બુદ્ધે ફુલ્લાર વિન્દાયત પત્ર નેત્ર । / યેન ત્વયા ભારતતૈલ પૂર્ણ પ્રજવાલિતો જ્ઞાનમય પ્રદીપઃ ॥","en":"Namo Stu Te Vyasa Vishala Buddhe Phullara Vindayata Patra Netra. / Yena Tvaya Bharatatail Purna Prajvalito Gnyanamaya Pradipah."}]},{"name":{"gu":"કથા પૂર્ણાહૂતિ સમયે બોલાતા શ્લોક","en":"Shlokas for the close of the Katha"},"num":false,"v":[{"gu":"શ્રીપતિં શ્રીધરં સર્વદેવેશ્વરં ભક્તિધર્માત્મજં વાસુદેવં હરિમ્ । / માધવં કેશવં કામદ કારણં સ્વામિનારાયણં નીલકંઠ ભજે ॥ / સ્વામિનારાયણ... સ્વામિનારાયણ... સ્વામિનારાયણ...","en":"Shripatim Shridharam Sarvadeveshvaram Bhaktidharmatmajam Vasudevam Harim. / Madhavam Keshavam Kamada Karanam Swaminarayanam Nilakantha Bhaje. / Swaminarayan... Swaminarayan... Swaminarayan..."}]}]},
+{"id":"janmangal-namavali","title":{"gu":"શ્રી જનમંગલ સ્તોત્ર – નામાવલિ","en":"Shri Janmangal Stotra - Namavali"},"sections":[{"name":{"gu":"","en":""},"num":true,"v":[{"gu":"ૐ શ્રી કૃષ્ણાય નમ:","en":"Om Shri Krishnaya Namaha"},{"gu":"ૐ શ્રી વાસુદેવાય નમ:","en":"Om Shri Vasudevaya Namaha"},{"gu":"ૐ નરનારાયણાય નમ:","en":"Om NarNarayanaya Namaha"},{"gu":"ૐ પ્રભવે નમ:","en":"Om Prabhave Namaha"},{"gu":"ૐ ભક્તિ–ધર્માત્મજાય નમ:","en":"Om Bhakti-Dharmatmajaya Namaha"},{"gu":"ૐ અજન્મને નમ:","en":"Om Ajanmane Namaha"},{"gu":"ૐ કૃષ્ણાય નમ:","en":"Om Krishnaya Namaha"},{"gu":"ૐ નારાયણાય નમ:","en":"Om Narayanaya Namaha"},{"gu":"ૐ હરયે નમ:","en":"Om Haraye Namaha"},{"gu":"ૐ હરિકૃષ્ણાય નમ:","en":"Om Harikrishnaya Namaha"},{"gu":"ૐ ઘનશ્યામાય નમ:","en":"Om Ghanshyamaya Namaha"},{"gu":"ૐ ધાર્મિકાય નમ:","en":"Om Dharmikaya Namaha"},{"gu":"ૐ ભક્તિનંદનાય નમ:","en":"Om Bhaktinandanaya Namaha"},{"gu":"ૐ બૃહદ્વ્રતધરાય નમ:","en":"Om Bruhadvratdanaya Namaha"},{"gu":"ૐ શુદ્ધાય નમ:","en":"Om Shuddhaya Namaha"},{"gu":"ૐ રાધાકૃષ્ણેષ્ટદૈવતાય નમ:","en":"Om RadhaKrishneshtadevataya Namaha"},{"gu":"ૐ મરુત્સુતપ્રિયાય નમ:","en":"Om Marutsutpriyaya Namaha"},{"gu":"ૐ કાલીભૈરવાદ્યતિભીષણાય નમ:","en":"Om Kalibhairavatibhishanaya Namaha"},{"gu":"ૐ જિતેન્દ્રિયાય નમ:","en":"Om Jitendriyaya Namaha"},{"gu":"ૐ જિતાહારાય નમ:","en":"Om Jitaharaya Namaha"},{"gu":"ૐ તીવ્રવૈરાગ્યાય નમ:","en":"Om Tivravairagyaya Namaha"},{"gu":"ૐ આસ્તિકાય નમ:","en":"Om Astikaya Namaha"},{"gu":"ૐ યોગેશ્વરાય નમ:","en":"Om Yogeshvaraya Namaha"},{"gu":"ૐ યોગકલાપ્રવૃત્તયે નમ:","en":"Om Yogakalapravruttaye Namaha"},{"gu":"ૐ અતિધૈર્યવતે નમ:","en":"Om Atidhairyavate Namaha"},{"gu":"ૐ જ્ઞાનિને નમ:","en":"Om Gnanine Namaha"},{"gu":"ૐ પરમહંસાય નમ:","en":"Om Paramhansaya Namaha"},{"gu":"ૐ તીર્થકૃતે નમ:","en":"Om Tirthkrute Namaha"},{"gu":"ૐ તૈર્થિકાર્ચિતાય નમ:","en":"Om Tairthikarchitaya Namaha"},{"gu":"ૐ ક્ષમાનિધયે નમ:","en":"Om Kshamanidhaye Namaha"},{"gu":"ૐ સદોન્નિદ્રાય નમ:","en":"Om Sadonnidraya Namaha"},{"gu":"ૐ ધ્યાનનિષ્ઠાય નમ:","en":"Om Dhyannishthaya Namaha"},{"gu":"ૐ તપ:પ્રિયાય નમ:","en":"Om Tapahpriyaya Namaha"},{"gu":"ૐ સિદ્ધેશ્વરાય નમ:","en":"Om Siddheshvaraya Namaha"},{"gu":"ૐ સ્વતંત્રાય નમ:","en":"Om Svatantraya Namaha"},{"gu":"ૐ બ્રહ્મવિદ્યાપ્રવર્તકાય નમ:","en":"Om Brahmavidya-pravartakaya Namaha"},{"gu":"ૐ પાષણ્ડોચ્છેદનપટવે નમ:","en":"Om Pashadochhedanpatave Namaha"},{"gu":"ૐ સ્વસ્વરૂપાચલસ્થિતયે નમ:","en":"Om Svaswarupachalsthitaye Namaha"},{"gu":"ૐ પ્રશાન્તમૂર્તયે નમ:","en":"Om Prashantmurtaye Namaha"},{"gu":"ૐ નિર્દોષાય નમ:","en":"Om Nirdoshaya Namaha"},{"gu":"ૐ અસુરગુર્વાદિમોહનાય નમ:","en":"Om Asuragurvadimohanaya Namaha"},{"gu":"ૐ અતિકારુણ્યનયનાય નમ:","en":"Om Atikarunyananaya Namaha"},{"gu":"ૐ ઉદ્ધવાધ્વપ્રવર્તકાય નમ:","en":"Om Uddhavadhvapravartakaya Namaha"},{"gu":"ૐ મહાવ્રતાય નમ:","en":"Om Mahavrataya Namaha"},{"gu":"ૐ સાધુશીલાય નમ:","en":"Om Sadhushilaya Namaha"},{"gu":"ૐ સાધુવિપ્રપ્રપૂજકાય નમ:","en":"Om Sadhuvipraprapujakaya Namaha"},{"gu":"ૐ અહિંસયજ્ઞપ્રસ્તોત્રે નમ:","en":"Om Ahimsayagnaprastotre Namaha"},{"gu":"ૐ સાકારબ્રહ્મવર્ણનાય નમ:","en":"Om Sakarabrahmavarnanaya Namaha"},{"gu":"ૐ સ્વામિનારાયણાય નમ:","en":"Om Swaminarayanaya Namaha"},{"gu":"ૐ સ્વામિને નમ:","en":"Om Swamine Namaha"},{"gu":"ૐ કાલદોષનિવારકાય નમ:","en":"Om Kaladoshanivarakaya Namaha"},{"gu":"ૐ સચ્છાસ્ત્રવ્યસનાય નમ:","en":"Om Satshastravyasanaya Namaha"},{"gu":"ૐ સદ્ય:સમાધિસ્થિતિકારકાય નમ:","en":"Om Sadyasamadhisthitikarakaya Namaha"},{"gu":"ૐ કૃષ્ણાર્ચાસ્થાપનકરાય નમ:","en":"Om Krishnarchasthapanakaraya Namaha"},{"gu":"ૐ કૌલદ્વિષે નમ:","en":"Om Kauladvishe Namaha"},{"gu":"ૐ કલિતારકાય નમ:","en":"Om Kalitarakaya Namaha"},{"gu":"ૐ પ્રકાશરૂપાય નમ:","en":"Om Prakasharupaya Namaha"},{"gu":"ૐ નિર્દમ્ભાય નમ:","en":"Om Nirdambhaya Namaha"},{"gu":"ૐ સર્વજીવહિતાવહાય નમ:","en":"Om Sarvajivahitavahaya Namaha"},{"gu":"ૐ ભક્તિસમ્પોષકાય નમ:","en":"Om Bhaktisamposhakaya Namaha"},{"gu":"ૐ વાગ્મિને નમ:","en":"Om Vagmine Namaha"},{"gu":"ૐ ચતુર્વર્ગફલપ્રદાય નમ:","en":"Om Chaturvargafalpradaya Namaha"},{"gu":"ૐ નિર્મત્સરાય નમ:","en":"Om Nirmatsaraya Namaha"},{"gu":"ૐ ભક્તવર્મણે નમ:","en":"Om Bhakta-varmane Namaha"},{"gu":"ૐ બુદ્ધિદાત્રે નમ:","en":"Om Buddhidatre Namaha"},{"gu":"ૐ અતિપાવનાય નમ:","en":"Om Atipavanaya Namaha"},{"gu":"ૐ અબુદ્ધિહૃતે નમ:","en":"Om Abuddhihayte Namaha"},{"gu":"ૐ બ્રહ્મધામદર્શકાય નમ:","en":"Om Brahmdhamdarshakaya Namaha"},{"gu":"ૐ અપરાજીતાય નમ:","en":"Om Aparajitaya Namaha"},{"gu":"ૐ આસમુદ્રાન્તસત્કીર્તયે નમ:","en":"Om Asumudrantasatkirtaye Namaha"},{"gu":"ૐ શ્રિતસંસૃતિ–મોચનાય નમ:","en":"Om Shritasansrutimochanaya Namaha"},{"gu":"ૐ ઉદારાય નમ:","en":"Om Udaraya Namaha"},{"gu":"ૐ સહજાનંદાય નમ:","en":"Om Sahajanandaya Namaha"},{"gu":"ૐ સાધ્વીધર્મપ્રવર્તકાય નમ:","en":"Om Sadhvidharmapravartakaya Namaha"},{"gu":"ૐ કન્દર્પદર્પદલનાય નમ:","en":"Om Kandarpadarpadalanaya Namaha"},{"gu":"ૐ વૈષ્ણવક્રતુકારકાય નમ:","en":"Om Vaishnavakratukarakaya Namaha"},{"gu":"ૐ પંચાયતનસન્માનાય નમ:","en":"Om Panchayatanasanmanaya Namaha"},{"gu":"ૐ નૈષ્ઠિકવ્રતપોષકાય નમ:","en":"Om Naishthikavrataposhakaya Namaha"},{"gu":"ૐ પ્રગલ્ભાય નમ:","en":"Om Pragalbhaya Namaha"},{"gu":"ૐ નિ:સ્પૃહાય નમ:","en":"Om Nispruhaya Namaha"},{"gu":"ૐ સત્યપ્રતિજ્ઞાય નમ:","en":"Om Satayapratignaya Namaha"},{"gu":"ૐ ભક્તવત્સલાય નમ:","en":"Om Bhaktavatsalaya Namaha"},{"gu":"ૐ અરોષણાય નમ:","en":"Om Aroshanaya Namaha"},{"gu":"ૐ દીર્ઘદર્શિને નમ:","en":"Om Dirghadarshine Namaha"},{"gu":"ૐ ષડૂર્મિવિજયક્ષમાય નમ:","en":"Om Shadurmivijayakshamaya Namaha"},{"gu":"ૐ નિરહંકૃતયે નમ:","en":"Om Nirahankrutaye Namaha"},{"gu":"ૐ અદ્રોહાય નમ:","en":"Om Adrohaya Namaha"},{"gu":"ૐ ઋજવે નમ:","en":"Om Rujave Namaha"},{"gu":"ૐ સર્વોપકારકાય નમ:","en":"Om Sarvopakarakaya Namaha"},{"gu":"ૐ નિયામકાય નમ:","en":"Om Niyamakaya Namaha"},{"gu":"ૐ ઉપશમસ્થિતયે નમ:","en":"Om Upashamasthitaye Namaha"},{"gu":"ૐ વિનયવતે નમ:","en":"Om Vinayavate Namaha"},{"gu":"ૐ ગુરવે નમ:","en":"Om Gurave Namaha"},{"gu":"ૐ અજાતવૈરિણે નમ:","en":"Om Ajatvairine Namaha"},{"gu":"ૐ નિર્લોભાય નમ:","en":"Om Nirlobhaya Namaha"},{"gu":"ૐ મહાપુરુષાય નમ:","en":"Om Mahapurushaya Namaha"},{"gu":"ૐ આત્મદાય નમ:","en":"Om Atmadaya Namaha"},{"gu":"ૐ અખંડિતાર્ષમર્યાદાય નમ:","en":"Om Akhanditarshamaryyadaya Namaha"},{"gu":"ૐ વ્યાસસિદ્ધાન્તબોધકાય નમ:","en":"Om Vyasasiddhantabodhakaya Namaha"},{"gu":"ૐ મનોનિગ્રહયુક્તિજ્ઞાય નમ:","en":"Om Manonigrahayuktignaya Namaha"},{"gu":"ૐ યમદૂતવિમોચકાય નમ:","en":"Om Yamadutavimochakaya Namaha"},{"gu":"ૐ પૂર્ણકામાય નમ:","en":"Om Purnakamaya Namaha"},{"gu":"ૐ સત્યવાદિને નમ:","en":"Om Satyavadine Namaha"},{"gu":"ૐ ગુણગ્રાહિણે નમ:","en":"Om Gunagrahine Namaha"},{"gu":"ૐ ગતસ્મયાય નમ:","en":"Om Gatasmayaya Namaha"},{"gu":"ૐ સદાચારપ્રિયતરાય નમ:","en":"Om Sadacharapriyataraya Namaha"},{"gu":"ૐ પુણ્યશ્રવણકીર્તનાય નમ:","en":"Om Punyashravanakirtanaya Namaha"},{"gu":"ૐ સર્વમંગલસદ્રૂપનાનાગુણવિચેષ્ટિતાયનમ:","en":"Om Sarvamangalasadrupanana-gunavicheshtitaya Namaha"}]},{"name":{"gu":"","en":""},"num":false,"v":[{"gu":"॥ ઇતિ જનમંગલ નામાવલી સમાપ્ત ॥","en":"|| Eti Janmangal Namavali Sampat ||"}]}]}
+];
+
+/* ---------- state and saved settings ---------- */
+const $ = id => document.getElementById(id);
+const main = $("main"), play = $("play"), tval = $("tval");
+let lang = "gu", songIdx = 0, fs = 22, running = false, paused = false, last = 0, S = 6.5, W = [];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("chalisa." + k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("chalisa." + k, v); } catch (e) {} }
+};
+lang = store.get("lang", "gu"); fs = +store.get("fs", 22); const paceFor = id => +store.get("pace." + id, store.get("pace", 6.5)) || 6.5;   // pace is remembered per song
+const savePace = () => store.set("pace." + SONGS[songIdx].id, S);
+S = paceFor(SONGS[songIdx].id);
+const th = store.get("theme", ""); if (th) document.documentElement.dataset.theme = th;
+
+/* ---------- rendering ---------- */
+function render() {
+  const s = SONGS[songIdx];
+  document.documentElement.lang = lang === "gu" ? "gu" : "en";
+  document.title = s.title[lang] + " · Bhakti Sangrah";
+  main.style.setProperty("--fs", fs + "px"); W = [];
+  let html = `<div class="brand ${lang}"><b>${lang === "gu" ? "ભક્તિ સંગ્રહ" : "Bhakti Sangrah"}</b><span>${lang === "gu" ? "ભાવના, આરતી અને સ્તોત્ર" : "Bhavna, Aarti &amp; Stotra"}</span></div><h1 class="${lang}">${s.title[lang]}</h1>`, i = 0;
+  s.sections.forEach(sec => {
+    if (sec.name[lang]) html += `<h2 class="${lang}">${sec.name[lang]}</h2>`;
+    sec.v.forEach((v, k) => {
+      const lines = v[lang].split(" / ").map(l => `<p>${l}</p>`).join("");
+      W[i] = v.en.split(" / ").length / 2;   // a 4-line doha takes twice as long as a chaupai
+      html += `<div class="v ${lang}${i === cur ? " on" : ""}" data-i="${i}"><span class="n">${sec.num ? k + 1 : "✦"}</span>${lines}</div>`; i++;
+    });
+  });
+  main.innerHTML = html;
+  $("l-gu").setAttribute("aria-pressed", lang === "gu");
+  $("l-en").setAttribute("aria-pressed", lang === "en");
+}
+function topVerse() {            // verse at the top of the screen, so a language switch keeps your place
+  const bar = document.querySelector("header").getBoundingClientRect().bottom;
+  for (const el of main.querySelectorAll(".v")) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > bar + 4) return { i: el.dataset.i, off: r.top - bar };
+  }
+  return null;
+}
+function rerender() {
+  const t = topVerse(); render();
+  if (t) {
+    const el = main.querySelector(`[data-i="${t.i}"]`), bar = document.querySelector("header").getBoundingClientRect().bottom;
+    if (el) window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - bar - t.off);
+  }
+}
+
+/* ---------- follow-the-singing scroll ----------
+   S = couplets per minute. The highlight moves on by itself at that pace and the page glides with it.
+   Tap any verse to say "we are here": the highlight jumps there and the pace re-adjusts to the crowd. */
+let cur = -1, el0 = 0, tap = null, ty = 0;     // cur = verse being sung, el0 = seconds spent on it
+const secs = () => 60 / S;                       // seconds per chaupai
+const clampS = x => Math.min(30, Math.max(1.5, Math.round(x * 10) / 10));
+const showS = () => { tval.textContent = S.toFixed(1); };
+const verses = () => main.querySelectorAll(".v");
+const docTop = e => e.getBoundingClientRect().top + window.scrollY;
+const anchorY = () => { const b = document.querySelector("header").getBoundingClientRect().bottom; return b + (window.innerHeight - b) * 0.3; };
+function mark() {
+  verses().forEach((e, i) => e.classList.toggle("on", i === cur));
+  document.body.classList.toggle("follow", cur >= 0);
+}
+function follow() {           // keep the singing position at the anchor line, gliding between verses
+  const vs = verses(); if (cur < 0 || !vs[cur]) return;
+  const a = docTop(vs[cur]), b = vs[cur + 1] ? docTop(vs[cur + 1]) : a + vs[cur].offsetHeight;
+  window.scrollTo(0, a + (b - a) * Math.min(1, el0 / (secs() * W[cur])) - anchorY());
+}
+function nearest() {          // verse closest to the anchor line (used when resuming after reading by hand)
+  const y = anchorY(); let best = 0, d = 1e9;
+  verses().forEach((e, i) => { const r = e.getBoundingClientRect(), m = Math.abs((r.top + r.bottom) / 2 - y); if (m < d) { d = m; best = i; } });
+  return best;
+}
+function frame(t) {
+  if (!running) return;
+  el0 += Math.min(t - last, 100) / 1000; last = t;
+  while (cur < W.length - 1 && el0 >= secs() * W[cur]) { el0 -= secs() * W[cur]; cur++; mark(); }
+  if (cur === W.length - 1 && el0 >= secs() * W[cur]) { follow(); return stop(false); }
+  follow(); requestAnimationFrame(frame);
+}
+function start() {
+  if (paused) { cur = nearest(); el0 = 0; }
+  else if (cur < 0 || (cur === W.length - 1 && el0 >= secs() * W[cur])) { cur = 0; el0 = 0; }
+  mark(); running = true; paused = false; last = performance.now(); tap = { i: cur, t: last };
+  play.textContent = "Stop"; requestAnimationFrame(frame);
+}
+function stop(manual) { running = false; paused = manual === true; play.textContent = paused ? "Resume" : "Start"; }
+play.onclick = () => running ? stop(false) : start();
+main.addEventListener("click", e => {        // tap a verse: "we are here"
+  const v = e.target.closest(".v"); if (!v) return;
+  const j = +v.dataset.i, now = performance.now();
+  if (running && tap && j > tap.i) {            // learn the pace from how far the crowd got since the last tap
+    let units = 0; for (let k = tap.i; k < j; k++) units += W[k];
+    const sec = (now - tap.t) / 1000;
+    if (sec > 1 && sec < 180) { S = clampS(S * 0.5 + (units / (sec / 60)) * 0.5); savePace(); showS(); }
+  }
+  cur = j; el0 = 0; tap = { i: j, t: now }; mark();
+});
+window.addEventListener("wheel", () => { if (running) stop(true); }, { passive: true });   // reading by hand pauses; tap Resume
+window.addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, { passive: true });
+window.addEventListener("touchmove", e => {
+  if (running && !e.target.closest("header") && Math.abs(e.touches[0].clientY - ty) > 12) stop(true);
+}, { passive: true });
+window.addEventListener("keydown", e => {
+  if (e.target.closest("select,input")) return;
+  if (e.code === "Space" && e.target.tagName !== "BUTTON") { e.preventDefault(); play.click(); }
+});
+
+/* ---------- controls ---------- */
+document.querySelectorAll("[data-ds]").forEach(b => {   // tap = one small step, hold = keep stepping
+  const step = () => { S = clampS(S + +b.dataset.ds); savePace(); showS(); };
+  let t1, t2;
+  const end = () => { clearTimeout(t1); clearInterval(t2); };
+  b.onpointerdown = e => { e.preventDefault(); step(); t1 = setTimeout(() => { t2 = setInterval(step, 90); }, 450); };
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b["on" + ev] = end);
+  b.onclick = e => { if (e.detail === 0) step(); };       // keyboard activation
+});
+$("gear").onclick = () => { const o = $("more").classList.toggle("open"); $("gear").setAttribute("aria-expanded", o); };
+$("l-gu").onclick = () => { lang = "gu"; store.set("lang", lang); rerender(); };
+$("l-en").onclick = () => { lang = "en"; store.set("lang", lang); rerender(); };
+$("fm").onclick = () => { fs = Math.max(14, fs - 2); store.set("fs", fs); rerender(); };
+$("fp").onclick = () => { fs = Math.min(40, fs + 2); store.set("fs", fs); rerender(); };
+$("theme").onclick = () => {
+  const root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark"; store.set("theme", root.dataset.theme);
+};
+$("song").onchange = e => { songIdx = +e.target.value; S = paceFor(SONGS[songIdx].id); showS(); stop(false); cur = -1; el0 = 0; window.scrollTo(0, 0); render(); };
+$("song").innerHTML = SONGS.map((s, i) => `<option value="${i}">${s.title.en}</option>`).join("");
+render(); showS();
+</script>
+</body>
+</html>
